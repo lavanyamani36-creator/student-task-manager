@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Records</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: system-ui, sans-serif; background: #f0f4f8; margin: 0; padding: 40px 16px; }
+        .card { max-width: 860px; margin: auto; background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+        .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        h1 { margin: 0; color: #0f172a; }
+        .btn, button { padding: 8px 14px; border: none; border-radius: 8px; font-size: 14px; cursor: pointer; text-decoration: none; color: #fff; }
+        .btn-primary { background: #0d9488; }
+        .btn-edit { background: #f59e0b; }
+        .btn-delete { background: #ef4444; }
+        .btn-gray { background: #64748b; }
+        .btn:hover, button:hover { opacity: .85; }
+        .alert { background: #d1fae5; color: #065f46; padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; }
+        .error { color: #dc2626; font-size: 13px; margin-top: 4px; }
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; background: #0d9488; color: #fff; padding: 12px; }
+        td { padding: 12px; border-bottom: 1px solid #e2e8f0; }
+        tr:hover td { background: #f8fafc; }
+        .year { background: #ccfbf1; color: #115e59; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+        .actions { display: flex; gap: 6px; }
+        .empty { text-align: center; color: #64748b; padding: 24px; }
+        label { display: block; margin: 14px 0 6px; font-weight: 600; color: #334155; }
+        input, select { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; }
+    </style>
+</head>
+<body>
+<div class="card">
+    @if (session('success'))
+        <div class="alert">{{ session('success') }}</div>
+    @endif
+
+    @yield('content')
+</div>
+</body>
+</html>
