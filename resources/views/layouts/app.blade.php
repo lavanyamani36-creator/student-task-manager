@@ -26,15 +26,31 @@
         .empty { text-align: center; color: #64748b; padding: 24px; }
         label { display: block; margin: 14px 0 6px; font-weight: 600; color: #334155; }
         input, select { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; }
+
+        /* Navbar + auth */
+        .nav { max-width: 860px; margin: 0 auto 16px; display: flex; justify-content: space-between; align-items: center; color: #334155; }
+        .nav form { display: inline; }
+        .auth-box { max-width: 420px; margin: auto; }
+        .link { color: #0d9488; text-decoration: none; font-weight: 600; }
     </style>
 </head>
 <body>
-<div class="card">
-    @if (session('success'))
-        <div class="alert">{{ session('success') }}</div>
-    @endif
+    @auth
+    <div class="nav">
+        <span>👋 Hi, {{ auth()->user()->name }}</span>
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button class="btn-delete">Logout</button>
+        </form>
+    </div>
+    @endauth
 
-    @yield('content')
-</div>
+    <div class="card">
+        @if (session('success'))
+            <div class="alert">{{ session('success') }}</div>
+        @endif
+
+        @yield('content')
+    </div>
 </body>
 </html>
