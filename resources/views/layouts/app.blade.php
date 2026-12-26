@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Student Records</title>
+    <title>expenses Records</title>
     <style>
         * { box-sizing: border-box; }
         body { font-family: system-ui, sans-serif; background: #f0f4f8; margin: 0; padding: 40px 16px; }
@@ -32,18 +32,31 @@
         .nav form { display: inline; }
         .auth-box { max-width: 420px; margin: auto; }
         .link { color: #0d9488; text-decoration: none; font-weight: 600; }
+
+        .summary { display: flex; gap: 14px; margin-bottom: 20px; flex-wrap: wrap; }
+        .stat { flex: 1; min-width: 180px; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px; padding: 14px 18px; }
+        .stat small { color: #64748b; }
+        .stat strong { display: block; font-size: 24px; color: #115e59; margin-top: 4px; }
+                
     </style>
 </head>
 <body>
     @auth
-    <div class="nav">
-        <span>👋 Hi, {{ auth()->user()->name }}</span>
-        <form method="POST" action="{{ route('logout') }}">
-            @csrf
-            <button class="btn-delete">Logout</button>
-        </form>
-    </div>
-    @endauth
+<div class="nav">
+    <span>
+        👋 Hi, {{ auth()->user()->name }} &nbsp;|&nbsp;
+        <a class="link" href="{{ route('expenses.index') }}">Expenses</a>
+        @if (auth()->user()->is_admin) &nbsp; 
+        <a class="link" href="{{ route('admin.expenses') }}">All Expenses</a>
+@endif
+    </span>
+    <form method="POST" action="{{ route('logout') }}">
+        @csrf
+        <button class="btn-delete">Logout</button>
+
+    </form>
+</div>
+@endauth
 
     <div class="card">
         @if (session('success'))

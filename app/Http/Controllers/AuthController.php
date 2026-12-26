@@ -31,7 +31,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('students.index')->with('success', 'Account created successfully!');
+        return redirect()->route('expenses.index')->with('success', 'Account created successfully!');
     }
 
     public function showLogin()
@@ -48,7 +48,7 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
-            return redirect()->intended(route('students.index'));
+            return redirect()->intended(route('expenses.index'));
         }
 
         return back()
